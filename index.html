@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perpus FST</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="brand">
+            <div class="logo-placeholder"><img src="assets/fst.svg" alt="fst" width="70px"></div>
+            <h1>Perpus<br>FST</h1>
+        </div>
+
+        <div class="search-container">
+            <select class="category-select" id="kategori-filter">
+                <!-- Value diisi sesuai kategorinya -->
+                <option value="semua">Kategori</option>
+                <option value="biologi">Biologi</option>
+                <option value="fisika">Fisika</option>
+                <option value="matematika">Matematika</option>
+                <option value="agribisnis">Agribisnis</option>
+                <option value="informatika">Informatika</option>
+                <option value="pertambangan">Pertambangan</option>
+            </select>
+           <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <!-- Tambahkan id="search-input" di sini -->
+                <input type="text" id="search-input" placeholder="Cari Buku">
+            </div>
+        </div>
+
+        <div class="user-profile">
+            <a href="profile.html" style="text-decoration: none; color: inherit;">
+            <div class="user-info">
+                <i class="fa-solid fa-circle-user avatar-icon"></i>
+                <span class="username">Username</span>
+            </div>
+            </a>
+            <div class="status-badge">
+                <span class="dot"></span> Aktif
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <section class="riwayat-section">
+            <h2 class="section-title">
+                <i class="fa-regular fa-clock"></i> Riwayat
+            </h2>
+            
+            <div class="hero-card">
+                <div class="hero-info">
+                    <h3 class="book-title">Ungenesis</h3>
+                    <p class="book-author">Penulis: J. Arnim White</p>
+                    <div class="hero-buttons">
+                        <a href="Baca.html">
+                        <button class="btn btn-primary">Lanjutkan Membaca</button>
+                        </a>
+                        <button class="btn btn-secondary">Pinjam</button>
+                    </div>
+                </div>
+                
+                <div class="hero-carousel">
+                    <i class="fa-solid fa-chevron-left nav-arrow"></i>
+                    <img src="assets/riwayat.svg" alt="Cover Buku" class="hero-book-cover">
+                    <i class="fa-solid fa-chevron-right nav-arrow"></i>
+                </div>
+            </div>
+        </section>
+
+        <section class="populer-section">
+            <h2 class="section-title">
+                <i class="fa-solid fa-fire" style="color: #f4c430;"></i> Populer
+            </h2>
+
+            <!-- PESAN JIKA BUKU TIDAK ADA (Awalnya disembunyikan) -->
+            <div id="not-found-message" class="not-found-text" style="display: none;">
+                Buku yang anda cari tidak tersedia
+            </div>
+            
+                <!-- (Kartu-kartu buku <a> ada di sini) -->
+            
+            <div class="book-grid">
+                
+                <!-- Perhatikan: data-category dipasang di tag <a> -->
+                <a href="ungenesis.html" class="book-link" data-category="biologi" style="text-decoration: none; color: inherit;">
+                    <div class="book-card">
+                        <img src="assets/riwayat.svg" alt="Buku 1">
+                        <h4>Ungenesis</h4>
+                        <p class="views"><i class="fa-solid fa-eye"></i> 10.1k</p>
+                    </div>
+                </a>
+
+                <a href="science.html" class="book-link" data-category="biologi" style="text-decoration: none; color: inherit;">
+                    <div class="book-card">
+                        <img src="assets/buku2.svg" alt="Buku 2">
+                        <h4>Science</h4>
+                        <p class="views"><i class="fa-solid fa-eye"></i> 10.1k</p>
+                    </div>
+                </a>
+
+                <a href="new.html" class="book-link" data-category="biologi" style="text-decoration: none; color: inherit;">
+                    <div class="book-card">
+                        <img src="assets/buku3.svg" alt="Buku 3">
+                        <h4>New Scientist</h4>
+                        <p class="views"><i class="fa-solid fa-eye"></i> 10.1k</p>
+                    </div>
+                </a>
+                
+                <a href="atomic.html" class="book-link" data-category="biologi" style="text-decoration: none; color: inherit;">
+                    <div class="book-card">
+                        <img src="assets/buku4.svg" alt="Buku 4">
+                        <h4>Atomic Sleep</h4>
+                        <p class="views"><i class="fa-solid fa-eye"></i> 10.1k</p>
+                    </div>
+                </a>
+
+            </div>
+        </section>
+
+    </main>
+
+    <a href="bantuan.html" class="fab-help" style="display: flex; justify-content: center; align-items: center;">?</a>
+
+  <!-- SCRIPT PENCARIAN & FILTER (UPDATE FIX UKURAN & NOT FOUND) -->
+    <script>
+        const dropdown = document.getElementById('kategori-filter');
+        const searchInput = document.getElementById('search-input');
+        const semuaBuku = document.querySelectorAll('.book-link'); 
+        const riwayatSection = document.querySelector('.riwayat-section');
+        const populerTitle = document.querySelector('.populer-section .section-title');
+        const notFoundMessage = document.getElementById('not-found-message');
+
+        function jalankanFilter() {
+            const kategoriDipilih = dropdown.value;
+            const kataKunci = searchInput.value.toLowerCase().trim();
+            
+            // Variabel untuk menghitung ada berapa buku yang cocok
+            let jumlahCocok = 0;
+
+            // 1. Saring Bukunya Dulu
+            semuaBuku.forEach(buku => {
+                const labelBuku = buku.getAttribute('data-category');
+                const judulBuku = buku.querySelector('h4').innerText.toLowerCase();
+                
+                const cocokKategori = (kategoriDipilih === 'semua' || kategoriDipilih === labelBuku);
+                const cocokPencarian = judulBuku.includes(kataKunci);
+
+                if (cocokKategori && cocokPencarian) {
+                    // Pakai string kosong '' agar kembali ke settingan CSS awal (buku tidak melar)
+                    buku.style.display = ''; 
+                    jumlahCocok++;
+                } else {
+                    buku.style.display = 'none'; 
+                }
+            });
+
+            // 2. Atur Tampilan Section (Riwayat, Judul, Pesan Kosong)
+            if (jumlahCocok === 0) {
+                // JIKA BUKU TIDAK ADA: Sembunyikan semua, munculkan teks error
+                riwayatSection.style.display = 'none';
+                populerTitle.style.display = 'none';
+                notFoundMessage.style.display = 'block';
+            } else {
+                // JIKA BUKU ADA: Sembunyikan teks error
+                notFoundMessage.style.display = 'none';
+                
+                if (kataKunci !== '') {
+                    // Kalau lagi ngetik cari: sembunyikan riwayat & judul
+                    riwayatSection.style.display = 'none';
+                    populerTitle.style.display = 'none';
+                } else if (kategoriDipilih !== 'semua') {
+                    // Kalau cuma pilih kategori: sembunyikan riwayat, ganti judul
+                    riwayatSection.style.display = 'none'; 
+                    populerTitle.style.display = 'flex'; 
+                    const namaKategori = dropdown.options[dropdown.selectedIndex].text;
+                    populerTitle.innerHTML = `<i class="fa-solid fa-layer-group"></i> ${namaKategori}`;
+                } else {
+                    // Mode Awal (Kosong): Munculkan semua
+                    riwayatSection.style.display = 'block'; 
+                    populerTitle.style.display = 'flex';
+                    populerTitle.innerHTML = `<i class="fa-solid fa-fire" style="color: #f4c430;"></i> Populer`;
+                }
+            }
+        }
+
+        dropdown.addEventListener('change', jalankanFilter);
+        searchInput.addEventListener('input', jalankanFilter);
+    </script>
+</body>
+</html>

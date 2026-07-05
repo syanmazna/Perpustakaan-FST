@@ -1,0 +1,1011 @@
+/* --- Root Variables untuk Warna --- */
+:root {
+    --primary-yellow: #f4c430;
+    --dark-bg: #2b2b2b;
+    --light-bg: #f4f5f7;
+    --text-main: #333;
+    --text-muted: #777;
+    --border-color: #e0e0e0;
+}
+
+/* --- Base Styles --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #ffffff;
+    color: var(--text-main);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* --- Navbar / Header --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background: #fff;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo-placeholder {
+    width: 50px;
+    height: 50px;
+    background-color: var(--primary-yellow);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: #fff;
+}
+
+.brand h1 {
+    font-size: 1.1rem;
+    line-height: 1.2;
+    font-weight: 600;
+}
+
+.search-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex: 1;
+    max-width: 600px;
+}
+
+.category-select {
+    padding: 10px 15px;
+    background-color: var(--dark-bg);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    outline: none;
+    cursor: pointer;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 10px 20px;
+    background: #fff;
+}
+
+.search-box input {
+    border: none;
+    outline: none;
+    width: 100%;
+    margin-left: 10px;
+    font-size: 1rem;
+}
+
+.user-profile {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid var(--border-color);
+    padding: 8px 15px;
+    border-radius: 20px;
+}
+
+.avatar-icon {
+    font-size: 1.5rem;
+    color: var(--dark-bg);
+}
+
+.status-badge {
+    font-size: 0.8rem;
+    color: #4caf50;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    border: 1px solid #c8e6c9;
+    padding: 2px 10px;
+    border-radius: 10px;
+    background: #e8f5e9;
+}
+
+.status-badge .dot {
+    width: 6px;
+    height: 6px;
+    background-color: #4caf50;
+    border-radius: 50%;
+}
+
+/* --- Section Titles --- */
+.section-title {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+}
+
+/* --- Riwayat Section (Hero Card) --- */
+.riwayat-section {
+    margin-top: 30px;
+    border-radius: 18px;
+    
+}
+
+.hero-card {
+    background-color: var(--light-bg);
+    border-radius: 15px;
+    padding: 40px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    background: rgba(255, 255, 255, 0.2);     /* Warna putih transparan */
+    backdrop-filter: blur(10px);              /* Efek buram di belakang kaca */
+    -webkit-backdrop-filter: blur(10px);      /* Dukungan untuk browser Safari */
+    border: 1px solid rgba(255, 255, 255, 0.3); /* Garis tepi tipis agar mirip Figma */
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2); /* Bayangan halus di bawah kotak */
+    border-radius: 16px;   
+}
+
+.hero-info {
+    max-width: 50%;
+}
+
+.book-title {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+
+.book-author {
+    color: var(--text-muted);
+    margin-bottom: 30px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.btn {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.btn-primary {
+    background-color: var(--primary-yellow);
+    color: var(--dark-bg);
+}
+
+.btn-primary:hover {
+    opacity: 0.9;
+}
+
+.btn-secondary {
+    background-color: var(--dark-bg);
+    color: #fff;
+}
+
+.btn-secondary:hover {
+    opacity: 0.9;
+}
+
+.hero-carousel {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.nav-arrow {
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--text-main);
+}
+
+.hero-book-cover {
+    border-radius: 10px;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+}
+
+/* --- Populer Section (Grid) --- */
+.populer-section {
+    margin-top: 50px;
+}
+
+.book-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+}
+
+.book-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.book-card img {
+    width: 100%;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    margin-bottom: 15px;
+}
+
+.book-card h4 {
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.views {
+    font-size: 0.9rem;
+    color: var(--primary-yellow);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* --- Floating Button --- */
+.fab-help {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: #fff;
+    border: 1px solid var(--border-color);
+    font-size: 1.5rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* ungenesis detail */
+/* =========================================
+   TAMBAHAN UNTUK HALAMAN DETAIL BUKU 
+   ========================================= */
+
+.book-detail-wrapper {
+    display: flex;
+    gap: 60px; /* Jarak antara cover dan teks */
+    margin-top: 50px;
+    align-items: flex-start;
+}
+
+.detail-left {
+    flex-shrink: 0;
+}
+
+.detail-cover {
+    width: 300px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.detail-right {
+    flex: 1;
+}
+
+.detail-title {
+    font-size: 4.5rem; /* Ukuran font besar sesuai desain */
+    font-weight: 600;
+    margin-bottom: 5px;
+    letter-spacing: -1px;
+}
+
+.detail-author {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    margin-bottom: 40px;
+}
+
+.detail-section-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.detail-synopsis {
+    line-height: 1.6;
+    margin-bottom: 30px;
+    color: var(--text-main);
+}
+
+.read-more {
+    color: #3498db; /* Warna biru untuk link */
+    text-decoration: none;
+    font-size: 0.95rem;
+    display: inline-block;
+    margin-top: 5px;
+}
+
+.read-more:hover {
+    text-decoration: underline;
+}
+
+.category-badge {
+    display: inline-block;
+    background-color: var(--dark-bg);
+    color: #fff;
+    padding: 8px 25px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    margin-bottom: 40px;
+}
+
+.detail-actions {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+/* Modifier untuk tombol yang lebih besar di halaman detail */
+.btn-large {
+    padding: 15px 50px;
+    font-size: 1.1rem;
+    border-radius: 10px;
+}
+
+.pinjam-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.stock-info {
+    font-size: 1rem;
+    color: var(--text-main);
+    margin-left: 5px;
+}
+
+.detail-synopsis{
+    text-align: justify;
+}
+
+/* =========================================
+   TAMBAHAN UNTUK HALAMAN BACA BUKU 
+   ========================================= */
+
+/* Memberi ruang di bagian bawah agar teks tidak tertutup footer navigasi */
+.reading-page {
+    padding-bottom: 120px; 
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1rem;
+    color: var(--text-main);
+    margin-bottom: 20px;
+    margin-top: 10px;
+}
+
+.back-link:hover {
+    color: var(--primary-yellow);
+}
+
+.read-layout {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+}
+
+/* --- Sidebar Daftar Isi --- */
+.toc-sidebar {
+    width: 300px;
+    flex-shrink: 0;
+    border: 1px solid var(--border-color);
+    padding: 30px;
+    border-radius: 4px;
+    min-height: 400px;
+}
+
+.toc-title {
+    font-size: 1.8rem;
+    font-weight: 500;
+    margin-bottom: 30px;
+}
+
+.toc-list {
+    list-style: none;
+}
+
+.toc-item {
+    font-size: 1.1rem;
+    margin-bottom: 25px;
+    cursor: pointer;
+    color: var(--text-main);
+}
+
+.toc-item:hover {
+    font-weight: 600;
+}
+
+/* --- Area Teks Bacaan --- */
+.read-content {
+    flex: 1;
+}
+
+.chapter-title {
+    font-size: 2.2rem;
+    font-weight: 500;
+    margin-bottom: 30px;
+    letter-spacing: -0.5px;
+}
+
+.chapter-text {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    margin-bottom: 20px;
+    text-align: justify;
+    color: var(--text-main);
+}
+
+/* --- Read Navigation Footer --- */
+.read-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: #333333; /* Warna dark abu-abu/hitam */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    z-index: 1000;
+}
+
+.read-nav-btn {
+    background-color: #ffffff;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 12px;
+    font-size: 1.2rem;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 70px; /* Jarak antara text dan icon mirip di desain */
+    min-width: 200px;
+    justify-content: space-between;
+}
+
+.chapter-indicator {
+    color: #ffffff;
+    font-size: 1.5rem;
+    font-weight: 500;
+    letter-spacing: 2px;
+}
+
+/* Mengangkat FAB Help khusus di halaman baca agar tidak tertutup footer */
+.fab-read-mode {
+    bottom: 110px;
+}
+
+/* =========================================
+   MODAL / POP-UP YAKIN PINJAM
+   ========================================= */
+
+/* Latar Belakang Gelap & Efek Blur */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(200, 200, 200, 0.4); /* Transparan keabu-abuan */
+    backdrop-filter: blur(5px); /* Efek blur mirip di desain */
+    z-index: 2000;
+    
+    /* Secara default disembunyikan, JS yang akan ubah jadi 'flex' */
+    display: none; 
+    justify-content: center;
+    align-items: center;
+}
+
+/* Kotak Putih Modal */
+.modal-box {
+    background-color: #fff;
+    padding: 50px 70px;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    border: 1px solid var(--border-color);
+    min-width: 450px;
+}
+
+/* Icon Peringatan */
+.warning-icon {
+    font-size: 6rem;
+    color: var(--text-main);
+    margin-bottom: 20px;
+}
+
+/* Teks Judul */
+.modal-title {
+    font-size: 1.8rem;
+    font-weight: 500;
+    margin-bottom: 40px;
+    letter-spacing: 0.5px;
+}
+
+/* Wadah Tombol */
+.modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+/* Styling Dasar Tombol Modal */
+.btn-modal {
+    padding: 12px 0;
+    width: 140px; /* Ukuran sama rata seperti di desain */
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+/* Tombol Batal */
+.btn-cancel {
+    background-color: #8f8f8f; /* Warna abu-abu */
+    color: #fff;
+}
+
+.btn-cancel:hover {
+    background-color: #7a7a7a;
+}
+
+/* Tombol Pinjam (Konfirmasi) */
+.btn-confirm {
+    background-color: var(--primary-yellow); /* Warna kuning */
+    color: var(--text-main);
+}
+
+.btn-confirm:hover {
+    opacity: 0.9;
+}
+
+/* =========================================
+   KOTAK QR CODE
+   ========================================= */
+.qr-container {
+    background-color: var(--primary-yellow);
+    margin-top: 20px;
+    padding: 30px;
+    border-radius: 8px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.qr-icon {
+    font-size: 7rem;
+    color: var(--text-main);
+}
+
+.qr-text {
+    font-size: 1.1rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN (MOBILE)
+   ========================================= */
+@media (max-width: 768px) {
+    /* Navbar menyesuaikan ke bawah */
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px 20px;
+    }
+    .search-container {
+        width: 100%;
+        max-width: 100%;
+    }
+    .user-profile {
+        align-items: center;
+        flex-direction: row;
+        justify-content: space-between;
+        width: 100%;
+    }
+
+    /* Halaman Detail (Cover dan Teks jadi atas-bawah) */
+    .book-detail-wrapper {
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+        margin-top: 20px;
+    }
+    .detail-left {
+        width: 100%;
+        max-width: 320px;
+    }
+    .detail-cover {
+        width: 100%;
+    }
+    .detail-title {
+        font-size: 2.5rem;
+    }
+    .detail-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+    .btn-large {
+        width: 100%; /* Tombol melebar penuh di HP */
+        text-align: center;
+    }
+    .pinjam-container {
+        width: 100%;
+    }
+    
+    /* Penyesuaian Modal di HP */
+    .modal-box {
+        min-width: 90%;
+        padding: 30px 20px;
+    }
+    .modal-actions {
+        flex-direction: column-reverse;
+    }
+    .btn-modal {
+        width: 100%;
+    }
+
+    /* Penyesuaian Halaman Home (Biar Hero Card nggak nabrak) */
+    .hero-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+    }
+    .hero-info {
+        max-width: 100%;
+        margin-bottom: 20px;
+    }
+    .hero-buttons {
+        justify-content: center;
+    }
+}
+
+.qr-timer {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--dark-bg);
+    background-color: rgba(255, 255, 255, 0.4); /* Efek background putih transparan biar teksnya menonjol */
+    padding: 6px 15px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 5px;
+}
+
+/* =========================================
+   HALAMAN PROFIL
+   ========================================= */
+
+/* Tombol Log Out */
+.btn-logout {
+    background-color: #ff4d4d;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.btn-logout:hover {
+    background-color: #e60000;
+}
+
+/* Identitas User Tengah */
+.profile-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 30px;
+}
+.profile-avatar {
+    font-size: 10rem; /* Avatar besar */
+    color: #222;
+}
+.profile-name {
+    font-size: 2rem;
+    font-weight: 500;
+    margin-top: 15px;
+    letter-spacing: 1px;
+}
+
+/* Status Badge Khusus Blokir */
+.badge-blokir {
+    border-color: #ccffcf;
+    background-color: #ffffff;
+    color: #51d94f;
+    margin-top: 10px;
+    font-size: 0.9rem;
+    padding: 4px 15px;
+    border-radius: 15px;
+}
+.dot-red {
+    background-color: #4fd94f;
+}
+
+/* Grid Layout Profil */
+.profile-grid {
+    display: flex;
+    gap: 50px;
+    margin-top: 50px;
+    align-items: flex-start;
+}
+.loan-section {
+    flex: 2;
+}
+.notification-section {
+    flex: 1;
+}
+
+/* Styling Daftar Pinjaman */
+.loan-item {
+    margin-bottom: 30px;
+}
+.loan-status {
+    font-size: 0.95rem;
+    font-weight: 500;
+    margin-left: 20px;
+    display: inline-block;
+    margin-bottom: 5px;
+}
+.text-red { color: #d9534f; }
+.text-olive { color: #a4b025; }
+.text-green { color: #4caf50; }
+
+.loan-card {
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 20px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+}
+.loan-info h4 {
+    font-size: 1.5rem;
+    font-weight: 500;
+    margin-bottom: 5px;
+}
+.loan-info p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* Elemen di Kanan Card Pinjaman */
+.loan-details {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+.code-box {
+    padding: 10px 25px;
+    font-size: 1.2rem;
+    color: white;
+    border-radius: 4px;
+    letter-spacing: 2px;
+}
+.black-box { background-color: #2b2b2b; }
+
+.date-info, .denda-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+.date-label, .denda-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-main);
+}
+.date-box, .denda-box {
+    padding: 5px 20px;
+    color: white;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+.yellow-box { background-color: #e5b300; }
+.red-box { background-color: #ff3333; }
+.grey-box { background-color: #666666; }
+
+/* Styling Notifikasi */
+.notif-card {
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 30px;
+    display: flex;
+    gap: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+.notif-icon {
+    font-size: 3.5rem;
+    color: #ff3333;
+}
+.notif-title {
+    color: #ff3333;
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+.notif-desc {
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--text-main);
+}
+
+/* Responsif untuk Mobile */
+@media (max-width: 900px) {
+    .profile-grid {
+        flex-direction: column;
+    }
+    .loan-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+    .loan-details {
+        flex-wrap: wrap;
+        gap: 15px;
+        width: 100%;
+    }
+    .code-box {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* =========================================
+   MODAL LOG OUT (TOMBOL KHUSUS)
+   ========================================= */
+
+/* Tombol Batal (Warna Hitam/Gelap) */
+.btn-cancel-logout {
+    background-color: var(--dark-bg);
+    color: #fff;
+}
+
+.btn-cancel-logout:hover {
+    opacity: 0.9;
+}
+
+/* Tombol Konfirmasi Log Out (Warna Merah) */
+.btn-confirm-logout {
+    background-color: #ff4d4d;
+    color: #fff;
+}
+
+.btn-confirm-logout:hover {
+    background-color: #e60000;
+}
+
+/* =========================================
+   HALAMAN PUSAT BANTUAN
+   ========================================= */
+
+.help-container {
+    margin-top: 50px;
+}
+
+.help-title {
+    font-size: 2rem;
+    font-weight: 500;
+    margin-bottom: 30px;
+    letter-spacing: 0.5px;
+}
+
+.help-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 650px; /* Membatasi lebar kotak agar tidak kepanjangan di layar PC */
+}
+
+.help-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 25px;
+    background-color: #fff;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.04);
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--text-main);
+    transition: all 0.3s ease;
+}
+
+.help-item:hover {
+    box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+    transform: translateY(-2px); /* Efek melayang sedikit */
+    border-color: #ccc;
+}
+
+.help-item i {
+    font-size: 1.2rem;
+    color: #111; /* Warna panah hitam tegas */
+    font-weight: 600;
+}
+
+/* Responsif untuk layar HP */
+@media (max-width: 768px) {
+    .help-menu {
+        max-width: 100%; /* Memenuhi layar di HP */
+    }
+}
+
+.fab-help {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: #fff;
+    border: 1px solid var(--border-color);
+    font-size: 1.5rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    
+    /* Tambahan buat ngilangin garis bawah di link */
+    text-decoration: none; 
+    
+    /* Tambahan biar tanda tanya posisinya bener-bener di tengah */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Pesan Buku Tidak Ditemukan */
+.not-found-text {
+    text-align: center;
+    font-size: 2rem;
+    font-weight: 500;
+    color: var(--text-main);
+    margin-top: 100px;
+    margin-bottom: 100px;
+    letter-spacing: 0.5px;
+}

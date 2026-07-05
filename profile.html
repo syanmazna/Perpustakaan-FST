@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Pengguna - Perpus FST</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Header Khusus Profil -->
+    <header class="navbar">
+        <div class="brand">
+            <a href="index.html" style="color: inherit; text-decoration-line: none;">
+        <div class="brand">
+           <div class="logo-placeholder"><img src="assets/fst.svg" alt="fst" width="70px"></div>
+            <h1>Perpus<br>FST</h1>
+        </div>
+        </a>
+        </div>
+        
+        <button class="btn-logout">Log Out</button>
+    </header>
+
+    <main class="container">
+        
+        <!-- Bagian Foto Profil & Nama -->
+        <section class="profile-center">
+            <i class="fa-solid fa-circle-user profile-avatar"></i>
+            <h2 class="profile-name">UserName</h2>
+            <div class="status-badge badge-blokir">
+                <span class="dot dot-red"></span> Aktif
+            </div>
+        </section>
+
+        <!-- Bagian Konten: Pinjaman & Notifikasi -->
+        <section class="profile-grid">
+            
+            <!-- Kolom Kiri: Daftar Pinjaman -->
+            <div class="loan-section">
+                <h3 class="section-title">Daftar Pinjaman</h3>
+
+                <!-- Card: Belum Diambil -->
+                <div class="loan-item">
+                    <span class="loan-status text-red">Belum diambil</span>
+                    <div class="loan-card">
+                        <div class="loan-info">
+                            <h4>Title</h4>
+                            <p>Penulis: Lorem Ipsum Dolor Sit Amet.</p>
+                        </div>
+                        <div class="loan-details">
+                            <div class="code-box black-box">12-x7-z8</div>
+                            <div class="date-info">
+                                <span class="date-label">Masa Berlaku:</span>
+                                <div class="date-box yellow-box">11 Juli 2026</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card: Dipinjam -->
+                <div class="loan-item">
+                    <span class="loan-status text-olive">Dipinjam</span>
+                    <div class="loan-card">
+                        <div class="loan-info">
+                            <h4>Title</h4>
+                            <p>Penulis: Lorem Ipsum Dolor Sit Amet.</p>
+                        </div>
+                        <div class="loan-details">
+                            <div class="denda-info">
+                                <span class="denda-label">Denda</span>
+                                <div class="denda-box grey-box">Rp5.000</div>
+                            </div>
+                            <div class="date-info">
+                                <span class="date-label">Tenggat</span>
+                                <div class="date-box red-box">7 Juli 2025</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card: Selesai -->
+                <div class="loan-item">
+                    <span class="loan-status text-green">Selesai</span>
+                    <div class="loan-card">
+                        <div class="loan-info">
+                            <h4>Title</h4>
+                            <p>Penulis: Lorem Ipsum Dolor Sit Amet.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Kolom Kanan: Notifikasi -->
+            <div class="notification-section">
+                <h3 class="section-title">Notifikasi</h3>
+                
+                <div class="notif-card">
+                    <i class="fa-solid fa-triangle-exclamation notif-icon"></i>
+                    <div class="notif-content">
+                        <h4 class="notif-title">Peringatan Denda</h4>
+                        <p class="notif-desc">
+                            Mohon bayar denda anda sebelum 21 Juli 2025.<br>
+                            Jika melewati batas tenggat akun anda akan kami nonaktifkan
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Floating Help Button -->
+  <a href="bantuan.html" class="fab-help" style="display: flex; justify-content: center; align-items: center;">?</a>
+
+    <!-- Modal / Pop-up Log Out -->
+    <div id="modal-logout" class="modal-overlay">
+        <div class="modal-box">
+            <i class="fa-solid fa-triangle-exclamation warning-icon"></i>
+            <h2 class="modal-title">Yakin Log Out?</h2>
+            
+            <div class="modal-actions">
+                <button id="btn-batal-logout" class="btn-modal btn-cancel-logout">Batal</button>
+                <!-- Tombol ini nanti bisa kamu kasih link href ke halaman login/home -->
+                <button id="btn-confirm-logout" class="btn-modal btn-confirm-logout">Log Out</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script untuk fungsi Buka/Tutup Modal Log Out -->
+    <script>
+        const btnLogoutUtama = document.querySelector('.btn-logout');
+        const modalLogout = document.getElementById('modal-logout');
+        const btnBatalLogout = document.getElementById('btn-batal-logout');
+        const btnConfirmLogout = document.getElementById('btn-confirm-logout');
+
+        // Fungsi Buka Modal saat tombol "Log Out" di kanan atas diklik
+        btnLogoutUtama.addEventListener('click', () => {
+            modalLogout.style.display = 'flex';
+        });
+
+        // Fungsi Tutup Modal saat tombol "Batal" diklik
+        btnBatalLogout.addEventListener('click', () => {
+            modalLogout.style.display = 'none';
+        });
+
+        // Fungsi Konfirmasi Log Out
+        btnConfirmLogout.addEventListener('click', () => {
+            // Nanti kamu bisa ganti kode di bawah ini untuk pindah ke halaman login
+            // window.location.href = 'login.html'; 
+            
+            modalLogout.style.display = 'none';
+            alert('Kamu berhasil Log Out!'); // Ini cuma contoh pesan sementara
+        });
+
+        // Tutup modal jika user klik area gelap di luar kotak putih
+        modalLogout.addEventListener('click', (e) => {
+            if (e.target === modalLogout) {
+                modalLogout.style.display = 'none';
+            }
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Buku - Perpus FST</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Header / Navbar (Sama persis dengan index.html) -->
+    <header class="navbar">
+         <a href="index.html" style="color: inherit; text-decoration-line: none;">
+        <div class="brand">
+           <div class="logo-placeholder"><img src="assets/fst.svg" alt="fst" width="70px"></div>
+            <h1>Perpus<br>FST</h1>
+        </div>
+        </a>
+        <div class="search-container">
+            <select class="category-select">
+                <option value="kategori">Kategori</option>
+            </select>
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" placeholder="Cari Buku">
+            </div>
+        </div>
+        <div class="user-profile">
+            <div class="user-info">
+                <i class="fa-solid fa-circle-user avatar-icon"></i>
+                <span class="username">Username</span>
+            </div>
+            <div class="status-badge">
+                <span class="dot"></span> Aktif
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content: Detail Buku -->
+    <main class="container">
+        <div class="book-detail-wrapper">
+            
+            <!-- Kiri: Cover Buku -->
+            <div class="detail-left">
+                <!-- Ganti link placeholder ini dengan path gambarmu nanti -->
+                <img src="assets/buku2.svg" alt="Cover Detail" class="detail-cover">
+            </div>
+
+            <!-- Kanan: Informasi Buku -->
+            <div class="detail-right">
+                <h1 class="detail-title">Science</h1>
+                <p class="detail-author">Penulis: Lorem Ipsum Dolor Sit Amet.</p>
+
+                <h3 class="detail-section-title">Ringkasan</h3>
+                <p class="detail-synopsis">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+                    
+                    <br>
+                    <a href="#" class="read-more">Baca Selengkapnya</a>
+                </p>
+
+                <h3 class="detail-section-title">Kategori</h3>
+                <div class="category-badge">Biologi</div>
+
+                <div class="detail-actions">
+                    <a href="Baca.html">
+                    <button class="btn btn-primary btn-large">Baca Sekarang</button>
+                    </a>
+                    
+                    <div class="pinjam-container">
+                        <button class="btn btn-secondary btn-large">Pinjam</button>
+                        <span class="stock-info">Stok: 10</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Floating Help Button -->
+   <a href="bantuan.html" class="fab-help" style="display: flex; justify-content: center; align-items: center;">?</a>
+</body>
+</html>

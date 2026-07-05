@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baca Buku - Perpus FST</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="reading-page">
+
+    <!-- Header / Navbar (Masih Sama) -->
+    <header class="navbar">
+        <a href="index.html" style="color: inherit; text-decoration-line: none;">
+        <div class="brand">
+           <div class="logo-placeholder"><img src="assets/fst.svg" alt="fst" width="70px"></div>
+            <h1>Perpus<br>FST</h1>
+        </div>
+        </a>
+
+        <div class="search-container">
+            <select class="category-select">
+                <option value="kategori">Kategori</option>
+                <option value="">Biologi</option>
+                <option value="">Fisika</option>
+                <option value="">Matematika</option>
+                <option value="">Agribisnis</option>
+                <option value="">Informatika</option>
+                <option value="">Pertambangan</option>
+            </select>
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" placeholder="Cari Buku">
+            </div>
+        </div>
+
+        <div class="user-profile">
+            <div class="user-info">
+                <i class="fa-solid fa-circle-user avatar-icon"></i>
+                <span class="username">Username</span>
+            </div>
+            <div class="status-badge">
+                <span class="dot"></span> Aktif
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content: Halaman Baca -->
+    <main class="container read-container">
+        
+        <!-- Tombol Kembali -->
+        <a href="ungenesis.html" class="back-link">
+            <i class="fa-solid fa-chevron-left"></i> Kembali
+        </a>
+
+        <div class="read-layout">
+            
+            <!-- Sidebar: Daftar Isi -->
+            <aside class="toc-sidebar">
+                <h2 class="toc-title">Daftar Isi</h2>
+                <ul class="toc-list">
+                    <li class="toc-item">A. BAB I: Lorem Ipsum</li>
+                    <li class="toc-item">B. BAB I: Lorem Ipsum</li>
+                </ul>
+            </aside>
+
+            <!-- Main Text: Area Baca -->
+            <article class="read-content">
+                <h1 class="chapter-title">BAB I : Lorem Ipsum</h1>
+                
+                <p class="chapter-text">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+                </p>
+                <p class="chapter-text">
+                    Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem. Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea commodi consequatur? Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatur, vel illum qui dolorem eum fugiat quo voluptas nulla pariatur?
+                </p>
+            </article>
+
+        </div>
+    </main>
+
+    <!-- Floating Help Button (Dinaikkan posisinya khusus halaman ini) -->
+  <a href="bantuan.html" class="fab-help" style="display: flex; justify-content: center; align-items: center;">?</a>
+
+    <!-- Bottom Navigation Bar -->
+    <footer class="read-footer">
+        <button class="read-nav-btn">
+            <i class="fa-solid fa-chevron-left"></i>
+            <span>Previous</span>
+        </button>
+        
+        <div class="chapter-indicator">BAB I</div>
+        
+        <button class="read-nav-btn">
+            <span>Next</span>
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
+    </footer>
+
+</body>
+</html>
